@@ -1,0 +1,21 @@
+# Core Data Science
+pandas==2.3.3
+numpy==2.3.5
+scikit-learn==1.8.0
+scipy==1.16.3
+
+# Visualization
+matplotlib==3.10.7
+seaborn==0.13.2
+
+# Time Series Modeling
+statsmodels==0.14.6
+pmdarima==2.1.1
+prophet==1.2.1
+
+# Experiment Tracking & MLOps
+mlflow==3.8.1
+
+# Environment
+jupyter==1.1.1
+ipykernel==7.1.0
