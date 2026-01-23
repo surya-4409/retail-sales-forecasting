@@ -1,19 +1,26 @@
-# Retail Sales Demand Forecasting 📊
+# Use the modern stable Python 3.9 image (Debian Bookworm)
+FROM python:3.9-slim
 
-This project implements a robust demand forecasting solution for retail sales. It leverages statistical and machine learning models, tracked and versioned using **MLflow**, and is fully containerized with **Docker** for reproducibility.
+# Set the working directory
+WORKDIR /app
 
-## 📈 Model Performance Summary
-Based on our experimental tracking in MLflow:
-- **Prophet (ML Model):** Test MAPE: **2.46%** (Selected Model)
-- **ARIMA (Statistical):** Test MAPE: **6.14%**
-- **Validation:** 3-Fold Walk-Forward Average MAPE: **6.47%**
+# Copy the current directory contents into the container
+COPY . /app
 
-## 🛠️ Tech Stack
-- **Time Series:** Statsmodels (ARIMA), Facebook Prophet
-- **MLOps:** MLflow (Tracking & Model Registry)
-- **Environment:** Docker, Python 3.9
+# Install system dependencies
+# libgomp1 is strictly required for XGBoost and Prophet
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --upgrade pip
 
-## 🚀 Getting Started
-1. **Docker Build:** `docker build -t sales-forecast .`
-2. **Run Environment:** `docker run -p 8888:8888 sales-forecast`
-3. **MLflow UI:** If using a compatible local environment, run `mlflow ui` to view experiments.
+# Install Python packages
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Expose ports
+EXPOSE 8888
+EXPOSE 5000
+
+# Run Jupyter Notebook
+CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''"]

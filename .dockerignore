@@ -1,0 +1,10 @@
+# Ignore heavy local environments
+.venv
+venv
+.git
+
+# Ignore cache and artifacts
+__pycache__
+.ipynb_checkpoints
+mlruns
+mlflow.db
