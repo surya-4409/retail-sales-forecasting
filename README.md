@@ -33,6 +33,13 @@ pip install -r requirements.txt
 # Use mlflow.search_runs() within the notebook.
 
 ```
+✍️ Author
+BILLAKURTI VENKATA SURYANARAYANA
 
+Roll : 23MH1A4409
+
+Project Role: Data Scientist & MLOps Engineer
+
+Date: January 2024
 
 
